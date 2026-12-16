@@ -42,7 +42,7 @@ jobs:
         with:
           toolchain: nightly
 
-      - uses: taiki-e/install-action@ab49d3c64680143e184118bed66a46419fc15519 # v2.90.5
+      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
         with:
           tool: cargo-fuzz
 
@@ -116,7 +116,7 @@ jobs:
 
       - name: File issue on failure
         if: failure() && steps.run.conclusion == 'failure'
-        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6.0.0
+        uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6.1.0
         with:
           title: "Nightly fuzz failure: ${{ matrix.target }} @ ${{ github.sha }}"
           content-filepath: /tmp/fuzz-issue-body.md
